@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package com.phonepe.grpc.user;
+
+option java_multiple_files = true;
+option java_package = "com.phonepe.grpc.user";
+option java_outer_classname = "UserProto";
+
+service UserService {
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+  rpc ValidateUser(ValidateUserRequest) returns (ValidateUserResponse);
+  rpc UpdateUserStatus(UpdateUserStatusRequest) returns (UpdateUserStatusResponse);
+}
+
+message GetUserRequest {
+  string user_id = 1;
+}
+
+message GetUserResponse {
+  string user_id = 1;
+  string phone_number = 2;
+  string email = 3;
+  string full_name = 4;
+  UserStatus status = 5;
+  int64 created_at = 6;
+}
+
+message ValidateUserRequest {
+  string user_id = 1;
+  string phone_number = 2;
+}
+
+message ValidateUserResponse {
+  bool is_valid = 1;
+  string message = 2;
+}
+
+message UpdateUserStatusRequest {
+  string user_id = 1;
+  UserStatus status = 2;
+}
+
+message UpdateUserStatusResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+enum UserStatus {
+  ACTIVE = 0;
+  INACTIVE = 1;
+  SUSPENDED = 2;
+  BLOCKED = 3;
+}

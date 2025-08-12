@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package com.phonepe.grpc.wallet;
+
+option java_multiple_files = true;
+option java_package = "com.phonepe.grpc.wallet";
+option java_outer_classname = "WalletProto";
+
+service WalletService {
+  rpc GetBalance(GetBalanceRequest) returns (GetBalanceResponse);
+  rpc DebitAmount(DebitAmountRequest) returns (DebitAmountResponse);
+  rpc CreditAmount(CreditAmountRequest) returns (CreditAmountResponse);
+  rpc FreezeAmount(FreezeAmountRequest) returns (FreezeAmountResponse);
+  rpc UnfreezeAmount(UnfreezeAmountRequest) returns (UnfreezeAmountResponse);
+}
+
+message GetBalanceRequest {
+  string user_id = 1;
+}
+
+message GetBalanceResponse {
+  string user_id = 1;
+  double available_balance = 2;
+  double frozen_balance = 3;
+  double total_balance = 4;
+}
+
+message DebitAmountRequest {
+  string user_id = 1;
+  double amount = 2;
+  string transaction_id = 3;
+  string description = 4;
+}
+
+message DebitAmountResponse {
+  bool success = 1;
+  string message = 2;
+  double remaining_balance = 3;
+}
+
+message CreditAmountRequest {
+  string user_id = 1;
+  double amount = 2;
+  string transaction_id = 3;
+  string description = 4;
+}
+
+message CreditAmountResponse {
+  bool success = 1;
+  string message = 2;
+  double new_balance = 3;
+}
+
+message FreezeAmountRequest {
+  string user_id = 1;
+  double amount = 2;
+  string transaction_id = 3;
+}
+
+message FreezeAmountResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message UnfreezeAmountRequest {
+  string user_id = 1;
+  double amount = 2;
+  string transaction_id = 3;
+}
+
+message UnfreezeAmountResponse {
+  bool success = 1;
+  string message = 2;
+}
